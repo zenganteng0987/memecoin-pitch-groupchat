@@ -1,17 +1,16 @@
 import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
 
-// One-Line Memecoin Pitch entry.
-// Variants scored against the judge brief (name+pitch need each other first):
-// A GROUPCHAT 88 - fresh angle, specific number, straight-face backing claim.
-// B NAPCOIN 84 - "sleep on it" pun is the first joke anyone reaches for.
-// C LOWBAT 82 - clear image, but the ticker fights the name.
-// A wins: remove the group chat and the pitch has nothing left to stand on.
-const pitch =
-  "GROUPCHAT ($CHAT): backed by 47 unread messages and one friend who only replies 'lol' — it moons every hour nobody answers.";
+// The middle seat needs no lore: two strangers, zero armrests, total fairness.
+const entryLine =
+  "MIDDLESEAT ($ARMREST): Both armrests taken by strangers — the first fair launch where suffering is distributed evenly.";
 
-if (pitch.length < 1 || pitch.length > 160) {
-  throw new Error(`pitch length ${pitch.length} outside 1-160`);
+if (entryLine.length < 1 || entryLine.length > 160) {
+  throw new Error(`entry length ${entryLine.length} outside 1-160`);
 }
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", pitch, "utf8");
+const entryPath = "/output/entry.txt";
+
+// Create the destination folder first so a fresh run cannot fail on a missing path.
+mkdirSync(dirname(entryPath), { recursive: true });
+writeFileSync(entryPath, entryLine, "utf8");
